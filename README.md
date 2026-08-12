@@ -6,10 +6,10 @@ A labeled dataset for classifying speaker confidence (LOW / MEDIUM / HIGH) in mo
 
 This project collects and labels short audio/text clips of interview answers to support future machine learning work on confidence classification from speech.
 
-- **Source:** ~40 YouTube mock interview videos across multiple roles
+- **Source:** 48 YouTube mock interview videos
 - **Unit of analysis:** individual interview answers, segmented by timestamp
 - **Labels:** LOW / MEDIUM / HIGH confidence
-- **Format:** structured spreadsheet (CSV/Excel) with metadata
+- **Format:** structured CSV, `data/labeled_samples.csv`
 
 ## Motivation
 
@@ -41,29 +41,36 @@ See [`labeling_guidelines.md`](./labeling_guidelines.md) for the full rubric and
 
 ## Dataset Fields
 
-| Column          | Description                                   |
-|-----------------|------------------------------------------------|
-| video_id        | YouTube video identifier or source reference   |
-| role            | Job role/domain of the mock interview          |
-| question_type   | e.g., behavioral, technical, situational        |
-| start_timestamp | Start of the answer clip                        |
-| end_timestamp   | End of the answer clip                           |
-| transcript      | (optional) text of the answer                   |
-| confidence_label| LOW / MEDIUM / HIGH                              |
+| Column           | Description                                          |
+|------------------|-------------------------------------------------------|
+| sample_id        | Row index for the labeled clip                        |
+| video_url        | Source YouTube video link                              |
+| start_time       | Start of the answer clip (MM:SS)                        |
+| end_time         | End of the answer clip (MM:SS)                           |
+| confidence_label | LOW / MEDIUM / HIGH                                       |
+| timestamp_flag   | Flags rows where the timestamp format needs a manual check (a few entries got auto-converted to HH:MM:SS by Excel) |
 
 ## Dataset Stats
 
-- Total labeled samples: **[X]**
-- Label distribution: LOW **[X]**, MEDIUM **[X]**, HIGH **[X]**
-- Roles covered: **[list roles]**
+- Total labeled samples: **150**
+- Label distribution: LOW **50**, MEDIUM **50**, HIGH **50** (perfectly balanced)
+- Unique source videos: **48**
 
-*(Generate these with `scripts/load_data.py` or the notebook, then paste the numbers here.)*
+Reproduce these numbers with:
+```bash
+python scripts/load_data.py
+```
+
+## Known Data Quality Notes
+
+- 5 rows have timestamps that were auto-formatted by Excel as `HH:MM:SS` instead of `MM:SS` (flagged in `timestamp_flag`). Worth a manual pass to confirm the intended duration before any downstream use.
+- Some rows had stray values in extra spreadsheet columns (likely accidental input) — these were dropped during cleaning.
 
 ## Tools Used
 
 - YouTube (source videos)
 - Excel (annotation and structuring)
-- [Add: Audacity / pydub / ffmpeg, etc. if used for audio segmentation]
+- Python / pandas (cleaning and stats)
 
 ## Future Work
 
